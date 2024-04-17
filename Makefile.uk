@@ -67,17 +67,20 @@ LIBZYDIS_CINCLUDES		+= -I$(LIBZYDIS_SOURCES)
 ################################################################################
 # Library sources
 ################################################################################
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Decoder.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/DecoderData.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Formatter.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterATT.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterBase.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterBuffer.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterIntel.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/MetaInfo.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Mnemonic.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Register.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/SharedData.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/String.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Utils.c
-LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Zydis.c
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Decoder.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/DecoderData.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Formatter.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterATT.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterBase.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterBuffer.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/FormatterIntel.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/MetaInfo.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Mnemonic.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Register.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/SharedData.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/String.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Utils.c|isr
+LIBZYDIS_SRCS-y += $(LIBZYDIS_SOURCES)/Zydis.c|isr
+
+LIBZYDIS_LDFLAGS-$(CONFIG_OBLIVIUM) += -Wl,-T,$(CONFIG_UK_BASE)/isr.ld
+
